@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0c0b">
+<meta name="description" content="Chris -PAIR VIA WEB">
+<title>Chris MD — Pairing</title>
+<link rel="icon" href="https://files.catbox.moe/tyy7dc.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c0b;--card:#131311;--line:#272723;--text:#f2f0e9;--muted:#98968d;--accent:#c8f560;--on:#10140a;
+--serif:'Instrument Serif',Georgia,serif;--sans:Inter,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+[data-theme=light]{--bg:#f4f2ea;--card:#fbfaf5;--line:#dcd9cc;--text:#161613;--muted:#66645b;--accent:#4f7a0c;--on:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--text);font:15px/1.65 var(--sans);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--x,70%) var(--y,15%),color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{width:min(1080px,100% - 36px);margin:auto;position:relative}
+nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.brand img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.links{display:flex;gap:22px;font-size:13px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.tools{display:flex;gap:6px}
+.pill{border:1px solid var(--line);background:none;border-radius:99px;padding:5px 12px;font-size:12px}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center;padding:80px 0 56px}
+h1{font:400 clamp(58px,12vw,128px)/.9 var(--serif);letter-spacing:-.02em}
+h1 em,h2 em{color:var(--accent)}
+.lead{color:var(--muted);max-width:470px;margin:24px 0 28px;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;border:1px solid var(--line);background:none;border-radius:99px;padding:13px 24px;font-weight:600;font-size:14px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.btn:disabled{opacity:.5;cursor:wait}
+.orb{position:relative;justify-self:center;width:min(360px,100%);aspect-ratio:1}
+.orb canvas{width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.badge{position:absolute;left:0;bottom:0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font:12px var(--mono);display:flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.facts div{padding:22px 16px}
+.facts div+div{border-left:1px solid var(--line)}
+.facts small{display:block;color:var(--muted);font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.facts b{font:400 30px/1.3 var(--serif)}
+section{padding:84px 0 0}
+.num{font:12px var(--mono);color:var(--accent)}
+h2{font:400 clamp(36px,6vw,58px)/1.05 var(--serif);margin:6px 0 30px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;min-width:0}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:15px;font:17px var(--mono);outline:none;margin-bottom:12px}
+input:focus{border-color:var(--accent)}
+#pairBtn{width:100%}
+.hint{font-size:12px;color:var(--muted);margin-top:12px}
+#result{margin-top:18px;border:1px dashed var(--accent);border-radius:14px;padding:18px;text-align:center}
+#code{font:600 clamp(26px,7vw,38px) var(--mono);letter-spacing:.16em;margin:4px 0 12px}
+.term{font:13px/2 var(--mono);color:var(--muted)}
+.bar{display:flex;gap:6px;margin-bottom:16px}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.term p span{color:var(--accent)}
+.channels{border-top:1px solid var(--line)}
+.ch{display:flex;align-items:center;gap:20px;padding:24px 6px;border-bottom:1px solid var(--line);transition:padding .25s,color .25s}
+.ch:hover{padding-left:20px;color:var(--accent)}
+.ch strong{font:400 clamp(28px,5vw,40px) var(--serif);flex:1}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.steps li:before{content:"0" counter(s);font:12px/2.1 var(--mono);color:var(--accent)}
+footer{margin-top:90px;border-top:1px solid var(--line);padding:56px 0 40px}
+footer h2{margin-bottom:20px}
+.copy{color:var(--muted);font-size:12px;margin-top:36px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--text);color:var(--bg);border-radius:99px;padding:10px 18px;font-size:13px;width:max-content;max-width:90vw;z-index:9}
+[hidden]{display:none!important}
+@media(max-width:760px){.links{display:none}.hero,.split{grid-template-columns:1fr}.hero{padding-top:48px}.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}section{padding-top:60px}.card{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.fab{position:fixed;right:16px;bottom:16px;z-index:8;box-shadow:0 8px 24px #0006}
+.chat{position:fixed;right:16px;bottom:78px;z-index:8;display:flex;flex-direction:column;width:min(370px,100% - 32px);height:min(480px,100dvh - 110px);background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 60px #0009;overflow:hidden}
+.chat header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:600}
+#log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:85%;padding:9px 13px;border-radius:14px;background:var(--bg);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.msg.me{align-self:flex-end;background:var(--accent);border-color:var(--accent);color:var(--on)}
+#chatForm{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+#chatForm input{margin:0;padding:10px 12px;font:16px var(--sans);min-width:0}
+#chatForm .btn{padding:8px 16px}
+footer{padding-bottom:90px!important}
+.toast{bottom:80px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="https://files.catbox.moe/tyy7dc.png" alt="">𝐂ʜʀɪs 𝐌ᴅ</a>
+  <div class="links">
+    <a href="#pair" data-en="Pairing">Jumelage</a>
+    <a href="#channels" data-en="Channels">Chaînes</a>
+    <a href="#guide" data-en="Guide">Guide</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="tools"><button class="pill" id="langBtn">EN</button><button class="pill" id="themeBtn" aria-label="Thème">◐</button></div>
+</div></nav>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <h1>Chris <em>MD</em></h1>
+      <p class="lead" data-en="A multi-device WhatsApp bot. Link your number with a pairing code, no QR scan needed.">Un bot WhatsApp multi-appareils. Reliez votre numéro avec un code de jumelage, sans scanner de QR.</p>
+      <div class="cta">
+        <a class="btn solid" href="#pair" data-en="Connect my WhatsApp ↓">Connecter mon WhatsApp ↓</a>
+        <a class="btn" href="#channels" data-en="Our channels ↗">Nos chaînes ↗</a>
+      </div>
+    </div>
+    <div class="orb">
+      <canvas id="orb" role="img" aria-label="Sphère de points en rotation"></canvas>
+      <div class="badge"><i class="dot"></i><span id="status">…</span></div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div><small data-en="Connected now">Connectés maintenant</small><b id="connected">—</b></div>
+    <div><small data-en="Total users">Utilisateurs au total</small><b id="total">—</b></div>
+    <div><small data-en="Owner">Propriétaire</small><b>Prince-Tech</b></div>
+    <div><small>Version</small><b>1.2</b></div>
+  </div>
+
+  <section id="pair">
+    <div class="num">01</div>
+    <h2 data-en="Link your <em>number</em>">Reliez votre <em>numéro</em></h2>
+    <div class="split">
+      <form class="card" id="form">
+        <label for="phone" data-en="WhatsApp number with country code">Numéro WhatsApp avec l’indicatif du pays</label>
+        <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="234XXXXXXXXXX" maxlength="20" required>
+        <button class="btn solid" id="pairBtn" data-en="Get my code">Obtenir mon code</button>
+        <p class="hint" data-en="By connecting, you agree that your account will: follow the Chris MD channels, react automatically to their posts, and take the bot's name as profile name. Unlink the device in WhatsApp to stop.">En vous connectant, vous acceptez que votre compte : suive les chaînes Chris MD, réagisse automatiquement à leurs publications et prenne le nom du bot comme nom de profil. Déconnectez l’appareil dans WhatsApp pour arrêter.</p>
+        <div id="result" hidden>
+          <label data-en="Your pairing code">Votre code de jumelage</label>
+          <div id="code"></div>
+          <button type="button" class="pill" id="copyBtn" data-en="Copy code">Copier le code</button>
+        </div>
+      </form>
+      <div class="card term">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <p><span>$</span> chris-md pair</p>
+        <p data-en="→ enter your number">→ entrez votre numéro</p>
+        <p data-en="→ receive an 8-character code">→ recevez un code à 8 caractères</p>
+        <p data-en="→ WhatsApp › Linked devices">→ WhatsApp › Appareils connectés</p>
+        <p data-en="→ Link with phone number">→ Connecter avec le numéro</p>
+        <p><span data-en="✓ bot online. Type .menu">✓ bot en ligne. Tapez .menu</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="channels">
+    <div class="num">02</div>
+    <h2 data-en="Follow the <em>channels</em>">Suivez les <em>chaînes</em></h2>
+    <div class="channels">
+      <a class="ch" target="_blank" rel="noopener" href="https://whatsapp.com/channel/0029VbD4k89GufIoTAPBUz3q"><span class="num">01</span><strong>Channel 1</strong><span>↗</span></a>
+      <a class="ch" target="_blank" rel="noopener" href="https://whatsapp.com/channel/0029Vb7SC7b2ER6nBt68sK21"><span class="num">02</span><strong>Channel 2</strong><span>↗</span></a>
+      <a class="ch" target="_blank" rel="noopener" href="https://whatsapp.com/channel/0029Vb8ahRpBfxoFoyElpF2N"><span class="num">03</span><strong>Channel 3</strong><span>↗</span></a>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="num">03</div>
+    <h2 data-en="Quick <em>guide</em>">Guide <em>rapide</em></h2>
+    <div class="split">
+      <ol class="steps">
+        <li data-en="Enter your number, without + or spaces.">Entrez votre numéro, sans + ni espaces.</li>
+        <li data-en="Tap “Get my code”.">Appuyez sur « Obtenir mon code ».</li>
+        <li data-en="Open WhatsApp › Linked devices.">Ouvrez WhatsApp › Appareils connectés.</li>
+        <li data-en="Choose “Link with phone number” and type the code.">Choisissez « Connecter avec le numéro » et saisissez le code.</li>
+      </ol>
+      <div class="card">
+        <p data-en="Only connect an account that belongs to you. Never enter a code someone else sent you, and never share yours.">Connectez uniquement un compte qui vous appartient. N’entrez jamais un code envoyé par quelqu’un d’autre et ne partagez pas le vôtre.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <h2 data-en="Need <em>help?</em>">Besoin <em>d’aide ?</em></h2>
+  <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/2347068783533" data-en="Message the owner ↗">Écrire au propriétaire ↗</a>
+  <p class="copy">© 2026 𝐂ʜʀɪs 𝐌ᴅ · 𝐏ʀɪɴᴄᴇ-𝐓ᴇᴄʜ 𝐎ғᴄ</p>
+</div></footer>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<button class="btn solid fab" id="chatBtn" aria-expanded="false" data-en="💬 Help">💬 Aide</button>
+<section class="chat" id="chat" hidden style="padding:0" aria-label="Assistant">
+  <header><span data-en="Assistant">Assistant</span><button class="pill" id="chatClose" aria-label="Fermer">✕</button></header>
+  <div id="log" aria-live="polite"><div class="msg" data-en="Hi! How can I help you connect the bot?">Bonjour ! Comment puis-je vous aider à connecter le bot ?</div></div>
+  <form id="chatForm"><input id="chatInput" maxlength="500" autocomplete="off" aria-label="Message" placeholder="Votre question…" required><button class="btn solid">↑</button></form>
+</section>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let en = false, code = '', online = null, timer;
+const t = (fr, english) => (en ? english : fr);
+
+function toast(msg) {
+  $('toast').textContent = msg;
+  $('toast').hidden = false;
+  clearTimeout(timer);
+  timer = setTimeout(() => ($('toast').hidden = true), 3200);
+}
+
+function showStatus() {
+  $('status').textContent = online === null ? '…' : online ? t('En ligne', 'Online') : t('Hors ligne', 'Offline');
+}
+
+async function stats() {
+  try {
+    const r = await fetch('/api/stats');
+    if (!r.ok) throw new Error();
+    const d = await r.json();
+    $('connected').textContent = d.connected;
+    $('total').textContent = d.total ?? '—';
+    online = true;
+  } catch { online = false; }
+  showStatus();
+}
+stats();
+setInterval(stats, 15000);
+
+$('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const phone = $('phone').value.replace(/\D/g, '');
+  if (phone.length < 7 || phone.length > 15 || phone.startsWith('0')) {
+    return toast(t('Numéro invalide. Ajoutez l’indicatif du pays.', 'Invalid number. Add the country code.'));
+  }
+  const btn = $('pairBtn'), label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = t('Génération…', 'Generating…');
+  $('result').hidden = true;
+  try {
+    const r = await fetch('/api/pair', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone }) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    if (!d.code) return toast(t('Ce numéro est déjà connecté.', 'This number is already connected.'));
+    code = String(d.code).replace(/[^a-z0-9]/gi, '').toUpperCase();
+    $('code').textContent = code.replace(/^(.{4})(.+)$/, '$1-$2');
+    $('result').hidden = false;
+  } catch (err) {
+    toast(err.message || t('Erreur serveur. Réessayez.', 'Server error. Try again.'));
+  } finally {
+    btn.disabled = false;
+    btn.textContent = label;
+  }
+});
+
+$('copyBtn').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(code); toast(t('Code copié !', 'Code copied!')); }
+  catch { toast(t('Copie impossible sur cet appareil.', 'Copy not available on this device.')); }
+});
+
+$('langBtn').addEventListener('click', () => {
+  en = !en;
+  document.documentElement.lang = en ? 'en' : 'fr';
+  $('langBtn').textContent = en ? 'FR' : 'EN';
+  document.querySelectorAll('[data-en]').forEach((el) => {
+    el.dataset.fr ??= el.innerHTML;
+    el.innerHTML = en ? el.dataset.en : el.dataset.fr;
+  });
+  showStatus();
+});
+
+$('themeBtn').addEventListener('click', () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+});
+
+addEventListener('pointermove', (e) => {
+  document.body.style.setProperty('--x', e.clientX + 'px');
+  document.body.style.setProperty('--y', e.clientY + 'px');
+});
+
+// ── Chat d'aide ──
+const history = [];
+function addMsg(text, mine) {
+  const el = document.createElement('div');
+  el.className = mine ? 'msg me' : 'msg';
+  el.textContent = text;
+  $('log').append(el);
+  $('log').scrollTop = $('log').scrollHeight;
+  return el;
+}
+function toggleChat(open) {
+  $('chat').hidden = !open;
+  $('chatBtn').setAttribute('aria-expanded', open);
+  $('chatInput').placeholder = t('Votre question…', 'Your question…');
+  if (open) $('chatInput').focus();
+}
+$('chatBtn').addEventListener('click', () => toggleChat($('chat').hidden));
+$('chatClose').addEventListener('click', () => toggleChat(false));
+$('chatForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const text = $('chatInput').value.trim();
+  if (!text || $('chatInput').disabled) return;
+  $('chatInput').value = '';
+  $('chatInput').disabled = true;
+  addMsg(text, true);
+  history.push({ role: 'user', content: text });
+  const bubble = addMsg('…');
+  try {
+    const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-6) }) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    bubble.textContent = d.answer;
+    history.push({ role: 'assistant', content: d.answer });
+  } catch (err) {
+    history.pop();
+    bubble.textContent = err.message || t('Erreur serveur. Réessayez.', 'Server error. Try again.');
+  } finally {
+    $('chatInput').disabled = false;
+    $('chatInput').focus();
+    $('log').scrollTop = $('log').scrollHeight;
+  }
+});
+
+// ── Sphère de points en rotation ──
+(() => {
+  const canvas = $('orb'), ctx = canvas.getContext('2d');
+  const N = 700, golden = Math.PI * (3 - Math.sqrt(5));
+  const points = Array.from({ length: N }, (_, i) => {
+    const y = 1 - (2 * (i + 0.5)) / N, r = Math.sqrt(1 - y * y);
+    return [Math.cos(golden * i) * r, y, Math.sin(golden * i) * r];
+  });
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let angle = 0, tilt = 0.4, drag = null;
+
+  function draw() {
+    const size = canvas.clientWidth, ratio = devicePixelRatio || 1;
+    if (canvas.width !== Math.round(size * ratio)) canvas.width = canvas.height = Math.round(size * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0, 0, size, size);
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+    const ca = Math.cos(angle), sa = Math.sin(angle), ct = Math.cos(tilt), st = Math.sin(tilt);
+    for (const [x, y, z] of points) {
+      const x1 = x * ca + z * sa, z1 = z * ca - x * sa;
+      const y1 = y * ct - z1 * st, depth = (y * st + z1 * ct + 1) / 2;
+      ctx.globalAlpha = 0.12 + depth * 0.88;
+      ctx.beginPath();
+      ctx.arc(size / 2 + x1 * size * 0.44, size / 2 + y1 * size * 0.44, 0.6 + depth * 1.6, 0, 7);
+      ctx.fill();
+    }
+  }
+
+  canvas.addEventListener('pointerdown', (e) => { drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    angle += (e.clientX - drag[0]) * 0.01;
+    tilt = Math.max(-1.2, Math.min(1.2, tilt - (e.clientY - drag[1]) * 0.01));
+    drag = [e.clientX, e.clientY];
+  });
+  ['pointerup', 'pointercancel'].forEach((n) => canvas.addEventListener(n, () => (drag = null)));
+
+  (function loop() {
+    if (!drag && !still) angle += 0.004;
+    draw();
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
